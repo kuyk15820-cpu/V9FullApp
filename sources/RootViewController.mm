@@ -268,7 +268,24 @@
 }
 
 - (void)showStatusAlert:(NSString *)message {
-    [FTNotificationIndicator showNotificationWithImage:[UIImage imageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("AppIcon")]]
+    UIImage *statusIcon = nil;
+    if (@available(iOS 13.0, *)) {
+        if ([message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("Success")]]) {
+            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("checkmark.circle.fill")]];
+            statusIcon = [statusIcon imageWithTintColor:[UIColor systemGreenColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
+        } else if ([message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("เกิดข้อผิดพลาดในการดึงไฟล์")]] || 
+                   [message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("คำสั่งทำงานล้มเหลว")]] || 
+                   [message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("Saved successfully, but could not be saved to the album; access to the photo library has been revoked.")]]) {
+            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("exclamationmark.triangle.fill")]];
+            statusIcon = [statusIcon imageWithTintColor:[UIColor systemRedColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
+        } else {
+            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("info.circle.fill")]];
+            statusIcon = [statusIcon imageWithTintColor:[UIColor systemBlueColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
+        }
+    }
+    
+    [FTNotificationIndicator setNotificationIndicatorStyle:UIBlurEffectStyleDark];
+    [FTNotificationIndicator showNotificationWithImage:statusIcon
                                                   title:[NSString stringWithUTF8String:AY_OBFUSCATE("TikTokTool")]
                                                 message:message];
 }
