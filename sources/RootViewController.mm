@@ -274,17 +274,17 @@
     if (@available(iOS 13.0, *)) {
         if ([message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("วิดีโอของคุณถูกบันทึกไปยังคลังภาพเรียบร้อยแล้ว")]]) {
             statusTitle = [NSString stringWithUTF8String:AY_OBFUSCATE("บันทึกวิดีโอสำเร็จแล้ว")];
-            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("checkmark.circle.fill")]];
+            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("checkmark.circle")]];
             statusIcon = [statusIcon imageWithTintColor:[UIColor whiteColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
         } else if ([message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("เกิดข้อผิดพลาดในการดึงไฟล์")]] || 
                    [message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("คำสั่งทำงานล้มเหลว")]] || 
                    [message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("โปรดเปิดสิทธิ์เข้าถึงคลังภาพ เพื่อบันทึกวิดีโอไปยังคลังภาพของคุณ")]]) {
             statusTitle = [NSString stringWithUTF8String:AY_OBFUSCATE("บันทึกวิดีโอไม่สำเร็จ")];
-            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("exclamationmark.triangle.fill")]];
+            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("exclamationmark.triangle")]];
             statusIcon = [statusIcon imageWithTintColor:[UIColor whiteColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
         } else {
             statusTitle = [NSString stringWithUTF8String:AY_OBFUSCATE("แจ้งเตือน")];
-            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("info.circle.fill")]];
+            statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("info.circle")]];
             statusIcon = [statusIcon imageWithTintColor:[UIColor whiteColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
         }
     }
