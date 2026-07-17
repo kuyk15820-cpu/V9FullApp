@@ -249,9 +249,9 @@
                         
                         dispatch_async(dispatch_get_main_queue(), ^{
                             if (success) {
-                                [self showStatusAlert:[NSString stringWithUTF8String:AY_OBFUSCATE("Success")]];
+                                [self showStatusAlert:[NSString stringWithUTF8String:AY_OBFUSCATE("วิดีโอของคุณถูกบันทึกไปยังคลังภาพเรียบร้อยแล้ว")]];
                             } else {
-                                [self showStatusAlert:[NSString stringWithUTF8String:AY_OBFUSCATE("Saved successfully, but could not be saved to the album; access to the photo library has been revoked.")]];
+                                [self showStatusAlert:[NSString stringWithUTF8String:AY_OBFUSCATE("โปรดเปิดสิทธิ์เข้าถึงคลังภาพ เพื่อบันทึกวิดีโอไปยังคลังภาพของคุณ")]];
                             }
                         });
                     }];
@@ -269,24 +269,29 @@
 
 - (void)showStatusAlert:(NSString *)message {
     UIImage *statusIcon = nil;
+    NSString *statusTitle = nil;
+    
     if (@available(iOS 13.0, *)) {
-        if ([message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("Success")]]) {
+        if ([message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("วิดีโอของคุณถูกบันทึกไปยังคลังภาพเรียบร้อยแล้ว")]]) {
+            statusTitle = [NSString stringWithUTF8String:AY_OBFUSCATE("บันทึกวิดีโอสำเร็จแล้ว")];
             statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("checkmark.circle.fill")]];
-            statusIcon = [statusIcon imageWithTintColor:[UIColor systemGreenColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
+            statusIcon = [statusIcon imageWithTintColor:[UIColor whiteColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
         } else if ([message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("เกิดข้อผิดพลาดในการดึงไฟล์")]] || 
                    [message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("คำสั่งทำงานล้มเหลว")]] || 
-                   [message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("Saved successfully, but could not be saved to the album; access to the photo library has been revoked.")]]) {
+                   [message isEqualToString:[NSString stringWithUTF8String:AY_OBFUSCATE("โปรดเปิดสิทธิ์เข้าถึงคลังภาพ เพื่อบันทึกวิดีโอไปยังคลังภาพของคุณ")]]) {
+            statusTitle = [NSString stringWithUTF8String:AY_OBFUSCATE("บันทึกวิดีโอไม่สำเร็จ")];
             statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("exclamationmark.triangle.fill")]];
-            statusIcon = [statusIcon imageWithTintColor:[UIColor systemRedColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
+            statusIcon = [statusIcon imageWithTintColor:[UIColor whiteColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
         } else {
+            statusTitle = [NSString stringWithUTF8String:AY_OBFUSCATE("แจ้งเตือน")];
             statusIcon = [UIImage systemImageNamed:[NSString stringWithUTF8String:AY_OBFUSCATE("info.circle.fill")]];
-            statusIcon = [statusIcon imageWithTintColor:[UIColor systemBlueColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
+            statusIcon = [statusIcon imageWithTintColor:[UIColor whiteColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
         }
     }
     
     [FTNotificationIndicator setNotificationIndicatorStyle:UIBlurEffectStyleDark];
     [FTNotificationIndicator showNotificationWithImage:statusIcon
-                                                  title:[NSString stringWithUTF8String:AY_OBFUSCATE("TikTokTool")]
+                                                  title:statusTitle
                                                 message:message];
 }
 
